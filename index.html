@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1027">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moonhowl">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Moonhowl · Snowbound</title>
+<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;background:#0a1027}
+body{margin:0;background:radial-gradient(ellipse at 50% 100%,#30224d,transparent 62%),#11152c;color:#f6f1ff;font:17px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main{width:100%;margin:auto;text-align:center;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.art{display:block;width:100%;max-width:min(1120px,103vh);margin:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(#000 87%,transparent);mask-image:linear-gradient(#000 87%,transparent)}
+.info{max-width:570px;padding:0 24px;margin:-.3rem auto 0;position:relative}
+h1{font:400 clamp(26px,4.8vw,37px)/1.18 Georgia,serif;margin:0 0 10px}
+p{margin:0 auto 18px;max-width:28em;color:#dbd8ec;text-wrap:pretty}
+button,a{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+.primary{border:none;text-decoration:none;min-height:56px;padding:15px 28px;border-radius:100px;font-weight:700;display:inline-block;color:#23183d;background:linear-gradient(110deg,#d0eefe,#e9d5ff 53%,#ffd5e4);box-shadow:0 6px 28px #b293ff36;width:min(100%,330px)}
+.primary:active{transform:scale(.98)}
+button:disabled{cursor:wait;opacity:.8}
+#fallback{display:block;min-height:46px;font-size:16px;padding:14px 0;text-underline-offset:4px;color:#ddd8ff}
+#extra,#saveWarning{margin:14px auto 0;font-size:15px;color:#c9c6e7}
+#saveWarning{color:#ffdfa6}
+details{margin:24px auto 0;border-top:1px solid #b2c4ff40;max-width:450px}
+summary{cursor:pointer;font-weight:600;color:#a9e7f5;padding:15px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:" ＋"}
+details[open] summary:after{content:" −"}
+ol{margin:0;text-align:left;padding:0 0 0 25px;font-size:16px;color:#dcd7f2}
+li{padding:0 0 12px 5px} li::marker{color:#b3e8ff;font-family:Georgia,serif}
+b{color:white}
+.waiting:before{content:"✦";display:inline-block;margin-right:8px;color:#c2ecff;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.waiting:before{animation:none}}
+@media(min-aspect-ratio:6/5) and (min-width:700px){
+main{display:grid;grid-template-columns:54% 46%;align-items:center;padding:30px max(12px,env(safe-area-inset-right)) 30px max(12px,env(safe-area-inset-left));max-width:1540px}
+.art{-webkit-mask-image:radial-gradient(ellipse 65% 64% at center,#000 63%,transparent);mask-image:radial-gradient(ellipse 65% 64% at center,#000 63%,transparent)}
+.info{padding:20px min(3.5vw,52px)}
+}
+@media(max-width:520px){.hero{overflow:hidden}.art{width:132%;margin-left:-16%;max-width:none}.info{margin:10px auto 0}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><img class="art" src="./heart.svg" alt="Moonhowl, for Arya. Two hands cradle a star above a winter lake."></div>
+<section class="info" aria-label="Moonhowl">
+<div role="status" aria-live="polite">
+<h1 id="title">Take the forest with you</h1>
+<p id="note">In Safari, tap Share, then Add to Home Screen. Open Moonhowl from its new icon while you’re still on Wi-Fi.</p>
+</div>
+<button class="primary" id="save" hidden>Save offline here</button>
+<a class="primary" id="play" href="./game.html" hidden>Enter the forest</a>
+<a id="fallback" href="./game.html" hidden>Play without an offline copy</a>
+<p id="extra"></p>
+<p id="saveWarning" hidden>Story saves are unavailable. Progress may disappear when you close the game.</p>
+<noscript>Turn on JavaScript in Safari to play.</noscript>
+<details>
+<summary>Six challenges for the journey</summary>
+<ol>
+<li><b>Make a moon wolf.</b> In Wolf Studio, design a coat that would disappear in the snow. What would you call her?</li>
+<li><b>Wake the ice.</b> Stand inside the six runes on the lake. Tap Howl. Can you follow the trail all the way to Bramble?</li>
+<li><b>Race the snow.</b> Tap Ride for the sleigh, then Board for the Ice Wing. Hop off and try a running jump.</li>
+<li><b>Find Lantern Falls.</b> From the starting shore, look across the lake to the left of the moon. Follow the blue ice upstream. Tap Return to get back on the trail.</li>
+<li><b>Try two shapes.</b> After your first howl and guardian choice, tap Pause. The Moonstone Pendant costs 12 crystals. Switch between wolf and Moonkeeper whenever you like for free.</li>
+<li><b>Build a hideaway.</b> In Try decorating, choose Floor, then Upper and Bedroom. Take a screenshot of your favourite design to show Dad. Practice rooms reset when you leave.</li>
+</ol>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const save = byId('save'), play = byId('play'), fallback = byId('fallback');
+const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const release = 'lantern-423839814910657a';
+const worker = new URL('./sw.js',location.href).href;
+const supported = isSecureContext && 'serviceWorker' in navigator && 'caches' in window;
+const controlled = () => navigator.serviceWorker.controller?.scriptURL === worker;
+let busy = false;
+function show(title,note,button,extra='',ready=false,waiting=false){
+  byId('title').textContent=title;byId('note').textContent=note;byId('extra').textContent=extra;
+  byId('title').classList.toggle('waiting',waiting);
+  save.hidden=!button;save.textContent=button;save.disabled=waiting;
+  play.hidden=!ready;fallback.hidden=ready||waiting;
+}
+function storageCheck(){
+  try{
+    const key='moonhowl.travel.check.'+Date.now();
+    localStorage.setItem(key,'ok');
+    const success=localStorage.getItem(key)==='ok';
+    localStorage.removeItem(key);
+    if(!success)throw new Error('Storage unavailable');
+  }catch{byId('saveWarning').hidden=false}
+}
+async function ask(action,timeout){
+  if(!controlled())throw new Error('No active worker');
+  const target=navigator.serviceWorker.controller;
+  return new Promise((resolve,reject)=>{
+    const channel=new MessageChannel();
+    const fail=()=>{channel.port1.close();reject(new Error('Offline check failed'))};
+    const timer=setTimeout(fail,timeout);
+    channel.port1.onmessage=({data})=>{
+      clearTimeout(timer);channel.port1.close();
+      if(data?.release!==release || target!==navigator.serviceWorker.controller)return fail();
+      resolve(data.complete===true);
+    };
+    target.postMessage({action,release},[channel.port2]);
+  });
+}
+async function prepare(){
+  if(busy)return;
+  busy=true;
+  const already=controlled();
+  show(already?'Checking the forest':'Saving the forest',already?'Looking for your offline copy…':'Keep Moonhowl open on Wi-Fi while the game downloads.','Please wait…','About 27 MB',false,true);
+  try {
+    if(!already){
+      const registration=await Promise.race([
+        navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}),
+        new Promise((_,reject)=>setTimeout(()=>reject(new Error('Registration timed out')),30000))
+      ]);
+      const installing=registration.installing;
+      const start=Date.now();
+      while(!controlled()){
+        if(installing?.state==='redundant'||Date.now()-start>120000)throw new Error('Install incomplete');
+        await new Promise(resolve=>setTimeout(resolve,150));
+      }
+    }
+    if(!await ask('check',12000)){
+      show('Restoring the forest','Keep Moonhowl open on Wi-Fi while we replace missing files.','Please wait…','Up to 27 MB',false,true);
+      if(!await ask('repair',120000))throw new Error('Missing game files');
+    }
+    storageCheck();
+    show('Offline copy ready','Your wolf is waiting on the ice. Turn the iPad sideways and follow the trail.','',standalone?'Open Moonhowl from this icon each time you play.':'Saved in this browser. Open the Home Screen icon on Wi-Fi and check it there too.',true);
+  } catch (error){
+    console.warn('Moonhowl',error);
+    show('Offline copy unconfirmed','Reconnect to Wi-Fi, check for free space, then try again. Keep the game open until it finishes.','Try again','If this keeps happening, ask Dad to check the website files.');
+  } finally {busy=false}
+}
+save.addEventListener('click',prepare);
+if(!supported){
+  show('Offline setup unavailable','Open the secure HTTPS link in Safari with website storage enabled.','');
+}else if(standalone || controlled()){
+  prepare();
+}else{
+  show('Take the forest with you','In Safari, tap Share, then Add to Home Screen. Open Moonhowl from its new icon on Wi-Fi to save the game.','Save in this browser instead','About 27 MB · Use the Home Screen icon for the train.');
+}
+window.addEventListener('pageshow',event=>{if(event.persisted&&supported&&controlled())prepare()});
+</script>
+</body>
+</html>
