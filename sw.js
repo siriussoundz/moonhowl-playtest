@@ -1,16 +1,16 @@
 'use strict';
-const release='lantern-423839814910657a';
+const release='lantern-4a9f61d6bb581887';
 const scope=self.registration.scope;
 const prefix='moonhowl:'+scope+':';
 const store=prefix+release;
 const assets={
-  "game.html": "3ee4b7d3d2597677c851f4312874d52f3ded811bddbf7b40fcff737e5d69dd16",
+  "game.html": "9e9809f63a91907d110db1636cffc60f243fcaf77ee0b3aae8f252ef78ecc9e8",
   "heart.svg": "2648756bfc070f194e471808b39a7494cd7c93332716929fa6f358fce9d03a6f",
   "icon-180.png": "a6ec2024535df51f112c88adc37c7fcb272c76a02ce81253ddf00240ed6f86f7",
   "icon-192.png": "eaf151e94e31cbcd8606a7fb73cf8dc4869713005d6073519a1ce28694d598dc",
   "icon-512.png": "37257f27231b27b3ba7eccadc628f14c96bad679e66066af0ad7170373c3b032",
-  "manifest.webmanifest": "9adb969c75194c9639a54786cd06189956f44998e4c610bab54a68f4a68777bb",
-  "index.html": "bd6dd44e855070f70ea62400159c8bca4ea7aa064e404a2a9a66e910d31bf6ef"
+  "manifest.webmanifest": "9dde842fd52a65ba6f0b05d66c4a976f9a6ea43b6e37b777c25ef730a9510e74",
+  "index.html": "77749a2967e0af3623b389c01c23168a9572fe039e70bff72c8ce70b21cd75aa"
 };
 const url=name=>new URL(name,scope).href;
 const urls=new Map(Object.keys(assets).map(name=>[url(name),name]));

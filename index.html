@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Moonhowl">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Moonhowl · Snowbound</title>
+<title>Moonhowl · Starbound</title>
 <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -81,7 +81,7 @@ main{display:grid;grid-template-columns:54% 46%;align-items:center;padding:30px 
 const byId = id => document.getElementById(id);
 const save = byId('save'), play = byId('play'), fallback = byId('fallback');
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-const release = 'lantern-423839814910657a';
+const release = 'lantern-4a9f61d6bb581887';
 const worker = new URL('./sw.js',location.href).href;
 const supported = isSecureContext && 'serviceWorker' in navigator && 'caches' in window;
 const controlled = () => navigator.serviceWorker.controller?.scriptURL === worker;
@@ -120,7 +120,7 @@ async function prepare(){
   if(busy)return;
   busy=true;
   const already=controlled();
-  show(already?'Checking the forest':'Saving the forest',already?'Looking for your offline copy…':'Keep Moonhowl open on Wi-Fi while the game downloads.','Please wait…','About 27 MB',false,true);
+  show(already?'Checking the forest':'Saving the forest',already?'Looking for your offline copy…':'Keep Moonhowl open on Wi-Fi while the game downloads.','Please wait…','About 32 MB',false,true);
   try {
     if(!already){
       const registration=await Promise.race([
@@ -135,11 +135,11 @@ async function prepare(){
       }
     }
     if(!await ask('check',12000)){
-      show('Restoring the forest','Keep Moonhowl open on Wi-Fi while we replace missing files.','Please wait…','Up to 27 MB',false,true);
+      show('Restoring the forest','Keep Moonhowl open on Wi-Fi while we replace missing files.','Please wait…','Up to 32 MB',false,true);
       if(!await ask('repair',120000))throw new Error('Missing game files');
     }
     storageCheck();
-    show('Offline copy ready','Your wolf is waiting on the ice. Turn the iPad sideways and follow the trail.','',standalone?'Open Moonhowl from this icon each time you play.':'Saved in this browser. Open the Home Screen icon on Wi-Fi and check it there too.',true);
+    show('Offline copy ready','Turn the iPad sideways. On the title screen, tap Controls until it says Touch / Tablet.','',standalone?'Open Moonhowl from this icon each time you play.':'Saved in this browser. Open the Home Screen icon on Wi-Fi and check it there too.',true);
   } catch (error){
     console.warn('Moonhowl',error);
     show('Offline copy unconfirmed','Reconnect to Wi-Fi, check for free space, then try again. Keep the game open until it finishes.','Try again','If this keeps happening, ask Dad to check the website files.');
@@ -151,7 +151,7 @@ if(!supported){
 }else if(standalone || controlled()){
   prepare();
 }else{
-  show('Take the forest with you','In Safari, tap Share, then Add to Home Screen. Open Moonhowl from its new icon on Wi-Fi to save the game.','Save in this browser instead','About 27 MB · Use the Home Screen icon for the train.');
+  show('Take the forest with you','In Safari, tap Share, then Add to Home Screen. Open Moonhowl from its new icon on Wi-Fi to save the game.','Save in this browser instead','About 32 MB · Use the Home Screen icon for the train.');
 }
 window.addEventListener('pageshow',event=>{if(event.persisted&&supported&&controlled())prepare()});
 </script>
