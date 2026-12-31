@@ -51,7 +51,7 @@ main{display:grid;grid-template-columns:54% 46%;align-items:center;padding:30px 
 </head>
 <body>
 <main>
-<div class="hero"><img class="art" src="./heart.svg" alt="Moonhowl, for Arya. Two hands cradle a star above a winter lake."></div>
+<div class="hero"><img class="art" src="./heart.svg" alt="Moonhowl. A howling wolf and silver crescent."></div>
 <section class="info" aria-label="Moonhowl">
 <div role="status" aria-live="polite">
 <h1 id="title">Take the forest with you</h1>
@@ -81,7 +81,7 @@ main{display:grid;grid-template-columns:54% 46%;align-items:center;padding:30px 
 const byId = id => document.getElementById(id);
 const save = byId('save'), play = byId('play'), fallback = byId('fallback');
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-const release = 'lantern-142f32d9e9b2a091';
+const release = 'lantern-2a707ba79ffe99ac';
 const worker = new URL('./sw.js',location.href).href;
 const supported = isSecureContext && 'serviceWorker' in navigator && 'caches' in window;
 const controlled = () => navigator.serviceWorker.controller?.scriptURL === worker;
@@ -139,7 +139,7 @@ async function prepare(){
       if(!await ask('repair',120000))throw new Error('Missing game files');
     }
     storageCheck();
-    show('Offline copy ready','Turn the iPad sideways. On the title screen, tap Controls until it says Touch / Tablet.','',standalone?'Open Moonhowl from this icon each time you play.':'Saved in this browser. Open the Home Screen icon on Wi-Fi and check it there too.',true);
+    show('Offline copy ready','Keyboard controls are the default. On the title screen, open Settings and choose Touch / Tablet for mobile.','',standalone?'Open Moonhowl from this icon each time you play.':'Saved in this browser. Open the Home Screen icon on Wi-Fi and check it there too.',true);
   } catch (error){
     console.warn('Moonhowl',error);
     show('Offline copy unconfirmed','Reconnect to Wi-Fi, check for free space, then try again. Keep the game open until it finishes.','Try again','If this keeps happening, ask Dad to check the website files.');

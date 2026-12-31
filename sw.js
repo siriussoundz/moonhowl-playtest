@@ -1,28 +1,29 @@
 'use strict';
-const release='lantern-142f32d9e9b2a091';
+const release='lantern-2a707ba79ffe99ac';
 const scope=self.registration.scope;
 const prefix='moonhowl:'+scope+':';
 const store=prefix+release;
 const assets={
-  "game.html": "6d8e1da2dfd679e83f9ec39b8ded398fded27a46095f9ebf91fa1bd72197c434",
-  "heart.svg": "2648756bfc070f194e471808b39a7494cd7c93332716929fa6f358fce9d03a6f",
-  "icon-180.png": "a6ec2024535df51f112c88adc37c7fcb272c76a02ce81253ddf00240ed6f86f7",
-  "icon-192.png": "eaf151e94e31cbcd8606a7fb73cf8dc4869713005d6073519a1ce28694d598dc",
-  "icon-512.png": "37257f27231b27b3ba7eccadc628f14c96bad679e66066af0ad7170373c3b032",
+  "game.html": "e13d653ee1146500b80b8380b5c6db31507279ef4ef5c194d9e510a46f6933bf",
+  "heart.svg": "b249b20be8497b1571fba7cda9f60b7c353d4a2ad132f9dfd1ede388179d3641",
+  "icon-180.png": "24fa0804af60e81ab791a36749daaea6f84e337fbd944ac3020a1c14cb28cd2b",
+  "icon-192.png": "3ae998e028c85f3b29d1298b54c8fc635f7c470869e8bb86fc1e7bc1c5c6edaa",
+  "icon-512.png": "e68ad07f4e16fce238e351207016da20dd606fb276ee3984dd682bacdea113ab",
   "manifest.webmanifest": "9dde842fd52a65ba6f0b05d66c4a976f9a6ea43b6e37b777c25ef730a9510e74",
-  "index.html": "3372c6bbdc80130785121fff1ece1ab1d1f16e80351031407836ca2c1b831f2d"
+  "index.html": "14ab1c138ea610a1c081cdd7d6062cc0c6012fdc990bc47b1fe243bdab7d8913"
 };
 const url=name=>new URL(name,scope).href;
 const urls=new Map(Object.keys(assets).map(name=>[url(name),name]));
 urls.set(scope,'index.html');
 async function assemble(base){
  const parts=await Promise.all(Array.from({length:11},async (_,i)=>{
-   const res=await fetch(new URL('mh-142f32d9-'+String(i).padStart(2,'0')+'.bin',base).href,{cache:'no-store',credentials:'same-origin',redirect:'error'});
+   const res=await fetch(new URL('mh-2a707ba7-'+String(i).padStart(2,'0')+'.bin',base).href,{cache:'no-store',credentials:'same-origin',redirect:'error'});
    if(res.status!==200)throw Error('Missing game part');
    return res.blob();
  }));
  return new Response(new Blob(parts,{type:'text/html'}),{headers:{'Content-Type':'text/html; charset=utf-8'}});
 }
+
 async function download(cache,name){
   const address=url(name);
   const response=name==='game.html'?await assemble(scope):await fetch(address,{cache:'no-store',credentials:'same-origin',redirect:'error'});
