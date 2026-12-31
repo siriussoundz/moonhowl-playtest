@@ -1,23 +1,31 @@
 'use strict';
-const release='lantern-b7b3e32d4ab5f603';
+const release='lantern-142f32d9e9b2a091';
 const scope=self.registration.scope;
 const prefix='moonhowl:'+scope+':';
 const store=prefix+release;
 const assets={
-  "game.html": "92bfdc286f85ad0012a0ab936ea08f4c121be26af7e06aa2f02a8ee71a5f7fe1",
+  "game.html": "6d8e1da2dfd679e83f9ec39b8ded398fded27a46095f9ebf91fa1bd72197c434",
   "heart.svg": "2648756bfc070f194e471808b39a7494cd7c93332716929fa6f358fce9d03a6f",
   "icon-180.png": "a6ec2024535df51f112c88adc37c7fcb272c76a02ce81253ddf00240ed6f86f7",
   "icon-192.png": "eaf151e94e31cbcd8606a7fb73cf8dc4869713005d6073519a1ce28694d598dc",
   "icon-512.png": "37257f27231b27b3ba7eccadc628f14c96bad679e66066af0ad7170373c3b032",
   "manifest.webmanifest": "9dde842fd52a65ba6f0b05d66c4a976f9a6ea43b6e37b777c25ef730a9510e74",
-  "index.html": "dd896628121577f9a3560160dc4d1766dc15ae5f4fa9058343be5386967f1a63"
+  "index.html": "3372c6bbdc80130785121fff1ece1ab1d1f16e80351031407836ca2c1b831f2d"
 };
 const url=name=>new URL(name,scope).href;
 const urls=new Map(Object.keys(assets).map(name=>[url(name),name]));
 urls.set(scope,'index.html');
+async function assemble(base){
+ const parts=await Promise.all(Array.from({length:11},async (_,i)=>{
+   const res=await fetch(new URL('mh-142f32d9-'+String(i).padStart(2,'0')+'.bin',base).href,{cache:'no-store',credentials:'same-origin',redirect:'error'});
+   if(res.status!==200)throw Error('Missing game part');
+   return res.blob();
+ }));
+ return new Response(new Blob(parts,{type:'text/html'}),{headers:{'Content-Type':'text/html; charset=utf-8'}});
+}
 async function download(cache,name){
   const address=url(name);
-  const response=await fetch(address,{cache:'no-store',credentials:'same-origin',redirect:'error'});
+  const response=name==='game.html'?await assemble(scope):await fetch(address,{cache:'no-store',credentials:'same-origin',redirect:'error'});
   const type=(response.headers.get('content-type')||'').toLowerCase().split(';')[0].trim();
   if(response.status!==200 || (name.endsWith('.html')&&type!=='text/html') ||
      (name.endsWith('.svg')&&type!=='image/svg+xml') ||

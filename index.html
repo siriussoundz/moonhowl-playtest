@@ -81,7 +81,7 @@ main{display:grid;grid-template-columns:54% 46%;align-items:center;padding:30px 
 const byId = id => document.getElementById(id);
 const save = byId('save'), play = byId('play'), fallback = byId('fallback');
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-const release = 'lantern-b7b3e32d4ab5f603';
+const release = 'lantern-142f32d9e9b2a091';
 const worker = new URL('./sw.js',location.href).href;
 const supported = isSecureContext && 'serviceWorker' in navigator && 'caches' in window;
 const controlled = () => navigator.serviceWorker.controller?.scriptURL === worker;
