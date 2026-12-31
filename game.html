@@ -2,7 +2,7 @@
 <body style="background:#181029;color:#efe5ff;font:18px system-ui;text-align:center"><main style="margin-top:30vh"><h1>Moonhowl</h1><p id="status">Opening the forest…</p><a href="./game.html" hidden style="color:white">Try again</a></main>
 <script>async function assemble(base){
  const parts=await Promise.all(Array.from({length:11},async (_,i)=>{
-   const res=await fetch(new URL('mh-2a707ba7-'+String(i).padStart(2,'0')+'.bin',base).href,{cache:'no-store',credentials:'same-origin',redirect:'error'});
+   const res=await fetch(new URL('mh-11d870fa-'+String(i).padStart(2,'0')+'.bin',base).href,{cache:'no-store',credentials:'same-origin',redirect:'error'});
    if(res.status!==200)throw Error('Missing game part');
    return res.blob();
  }));
@@ -12,7 +12,7 @@
 (async()=>{
  const data=await (await assemble(location.href)).arrayBuffer();
  const hash=await crypto.subtle.digest('SHA-256',data);
- if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!=='e13d653ee1146500b80b8380b5c6db31507279ef4ef5c194d9e510a46f6933bf')throw Error('Incomplete game');
+ if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!=='e127ddb3dfe6a71121e0cbe3b40b3513587e7ae0f9a5e0226f7cd8a316170067')throw Error('Incomplete game');
  const html=new TextDecoder().decode(data);
  document.open();document.write(html);document.close();
 })().catch(()=>{document.getElementById('status').textContent='Please check your connection and try again.';document.querySelector('a').hidden=false});
